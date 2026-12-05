@@ -54,4 +54,167 @@ var e=[{quantity:1,label:`1 Par`,price:`R$ 297,00`,compareAtPrice:`R$ 799,00`,fe
     }
   }, true);
 })();
-</script></body></html>
+</script><script>
+/* VARIANTES_CARTPANDA: "Cor|Tamanho" -> link de checkout da variante (1 par).
+   A oferta de 2 pares continua no link original. */
+(function () {
+  const LINKS = {
+    "Preto|34": "https://arplus.mycartpanda.com/checkout/215044047:1",
+    "Azul Marinho|34": "https://arplus.mycartpanda.com/checkout/215044048:1",
+    "Preto com Amarelo|34": "https://arplus.mycartpanda.com/checkout/215044049:1",
+    "Preto com Laranja|34": "https://arplus.mycartpanda.com/checkout/215044050:1",
+    "Preto|35": "https://arplus.mycartpanda.com/checkout/215044051:1",
+    "Azul Marinho|35": "https://arplus.mycartpanda.com/checkout/215044052:1",
+    "Preto com Amarelo|35": "https://arplus.mycartpanda.com/checkout/215044053:1",
+    "Preto com Laranja|35": "https://arplus.mycartpanda.com/checkout/215044054:1",
+    "Preto|36": "https://arplus.mycartpanda.com/checkout/215044055:1",
+    "Azul Marinho|36": "https://arplus.mycartpanda.com/checkout/215044056:1",
+    "Preto com Amarelo|36": "https://arplus.mycartpanda.com/checkout/215044057:1",
+    "Preto com Laranja|36": "https://arplus.mycartpanda.com/checkout/215044058:1",
+    "Preto|37": "https://arplus.mycartpanda.com/checkout/215044059:1",
+    "Azul Marinho|37": "https://arplus.mycartpanda.com/checkout/215044060:1",
+    "Preto com Amarelo|37": "https://arplus.mycartpanda.com/checkout/215044061:1",
+    "Preto com Laranja|37": "https://arplus.mycartpanda.com/checkout/215044062:1",
+    "Preto|38": "https://arplus.mycartpanda.com/checkout/215044063:1",
+    "Azul Marinho|38": "https://arplus.mycartpanda.com/checkout/215044064:1",
+    "Preto com Amarelo|38": "https://arplus.mycartpanda.com/checkout/215044065:1",
+    "Preto com Laranja|38": "https://arplus.mycartpanda.com/checkout/215044066:1",
+    "Preto|39": "https://arplus.mycartpanda.com/checkout/215044067:1",
+    "Azul Marinho|39": "https://arplus.mycartpanda.com/checkout/215044068:1",
+    "Preto com Amarelo|39": "https://arplus.mycartpanda.com/checkout/215044069:1",
+    "Preto com Laranja|39": "https://arplus.mycartpanda.com/checkout/215044070:1",
+    "Preto|40": "https://arplus.mycartpanda.com/checkout/215044071:1",
+    "Azul Marinho|40": "https://arplus.mycartpanda.com/checkout/215044072:1",
+    "Preto com Amarelo|40": "https://arplus.mycartpanda.com/checkout/215044073:1",
+    "Preto com Laranja|40": "https://arplus.mycartpanda.com/checkout/215044074:1",
+    "Preto|41": "https://arplus.mycartpanda.com/checkout/215044075:1",
+    "Azul Marinho|41": "https://arplus.mycartpanda.com/checkout/215044076:1",
+    "Preto com Amarelo|41": "https://arplus.mycartpanda.com/checkout/215044077:1",
+    "Preto com Laranja|41": "https://arplus.mycartpanda.com/checkout/215044078:1",
+    "Preto|42": "https://arplus.mycartpanda.com/checkout/215044079:1",
+    "Azul Marinho|42": "https://arplus.mycartpanda.com/checkout/215044080:1",
+    "Preto com Amarelo|42": "https://arplus.mycartpanda.com/checkout/215044081:1",
+    "Preto com Laranja|42": "https://arplus.mycartpanda.com/checkout/215044082:1",
+    "Preto|43": "https://arplus.mycartpanda.com/checkout/215044083:1",
+    "Azul Marinho|43": "https://arplus.mycartpanda.com/checkout/215044084:1",
+    "Preto com Amarelo|43": "https://arplus.mycartpanda.com/checkout/215044085:1",
+    "Preto com Laranja|43": "https://arplus.mycartpanda.com/checkout/215044086:1",
+  };
+  const STORAGE_KEY = "aeroplus_click_id";
+  const SELETORES = "[data-purchase-cta], [data-sticky-purchase-cta]";
+
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest(SELETORES);
+    if (!link) return;
+    const oferta = document.querySelector("[data-offer-card].is-active");
+    if (!oferta || oferta.dataset.offerCard !== "1") return;
+    const combo = document.querySelector("[data-sticky-combination]");
+    const destino = combo && LINKS[combo.value];
+    if (!destino) return;
+    const url = new URL(destino);
+    const cid = sessionStorage.getItem(STORAGE_KEY);
+    if (cid) url.searchParams.set("cid", cid);
+    link.href = url.toString();
+  }, true);
+})();
+</script>
+<script>
+/* VARIANTES_2_PARES: oferta de 2 pares. Clicar numa foto de cor escolhe a combinação
+   (cor da foto no par 1 + Preto no par 2). Preencha cada ID_2PARES_... com o ID real da variante na Cartpanda.
+   Enquanto estiver como ID_..., o botão avisa e não envia. */
+(function () {
+  const COMBOS = {
+    "Preto": { nome: "Preto + Azul Marinho", par1: "assets/images/image_3.webp", par2: "assets/images/image_4.webp" },
+    "Azul Marinho": { nome: "Azul Marinho + Preto", par1: "assets/images/image_4.webp", par2: "assets/images/image_3.webp" },
+    "Preto com Amarelo": { nome: "Amarelo + Preto", par1: "assets/images/image_7.webp", par2: "assets/images/image_3.webp" },
+    "Preto com Laranja": { nome: "Laranja + Preto", par1: "assets/images/image_8.webp", par2: "assets/images/image_3.webp" }
+  };
+  const IDS = {
+    "Preto|34": "215044131",
+    "Preto|35": "215044135",
+    "Preto|36": "215044139",
+    "Preto|37": "215044143",
+    "Preto|38": "215044147",
+    "Preto|39": "215044151",
+    "Preto|40": "215044155",
+    "Preto|41": "215044159",
+    "Preto|42": "215044163",
+    "Preto|43": "215044167",
+    "Azul Marinho|34": "215044132",
+    "Azul Marinho|35": "215044136",
+    "Azul Marinho|36": "215044140",
+    "Azul Marinho|37": "215044144",
+    "Azul Marinho|38": "215044148",
+    "Azul Marinho|39": "215044152",
+    "Azul Marinho|40": "215044156",
+    "Azul Marinho|41": "215044160",
+    "Azul Marinho|42": "215044164",
+    "Azul Marinho|43": "215044168",
+    "Preto com Amarelo|34": "215044133",
+    "Preto com Amarelo|35": "215044137",
+    "Preto com Amarelo|36": "215044141",
+    "Preto com Amarelo|37": "215044145",
+    "Preto com Amarelo|38": "215044149",
+    "Preto com Amarelo|39": "215044153",
+    "Preto com Amarelo|40": "215044157",
+    "Preto com Amarelo|41": "215044161",
+    "Preto com Amarelo|42": "215044165",
+    "Preto com Amarelo|43": "215044169",
+    "Preto com Laranja|34": "215044134",
+    "Preto com Laranja|35": "215044138",
+    "Preto com Laranja|36": "215044142",
+    "Preto com Laranja|37": "215044146",
+    "Preto com Laranja|38": "215044150",
+    "Preto com Laranja|39": "215044154",
+    "Preto com Laranja|40": "215044158",
+    "Preto com Laranja|41": "215044162",
+    "Preto com Laranja|42": "215044166",
+    "Preto com Laranja|43": "215044170",
+  };
+  const STORAGE_KEY = "aeroplus_click_id";
+  const SELETORES = "[data-purchase-cta], [data-sticky-purchase-cta]";
+
+  const card2 = document.querySelector('[data-offer-card="2"]');
+  if (!card2) return;
+  const titulo = card2.querySelector(".offer-options p");
+  const tamanhoSel = card2.querySelector('select[data-offer-size][data-item-index="0"]');
+  const fotos2 = card2.querySelectorAll("[data-offer-item-image]");
+
+  // Esconde os selects individuais; a cor agora vem do clique nas fotos.
+  card2.querySelectorAll('select[data-offer-color], select[data-item-index="1"][data-offer-size]')
+    .forEach(function (el) { el.style.display = "none"; });
+
+  let atual = "Preto";
+  function aplicarCombo() {
+    const c = COMBOS[atual];
+    if (titulo) titulo.textContent = "Modelo: " + c.nome + ". Escolha o tamanho (vale para os 2 pares):";
+    if (fotos2[0]) fotos2[0].setAttribute("src", c.par1);
+    if (fotos2[1]) fotos2[1].setAttribute("src", c.par2);
+  }
+  aplicarCombo();
+
+  document.addEventListener("click", function (event) {
+    const foto = event.target.closest("[data-store] [data-color]");
+    if (foto && COMBOS[foto.dataset.color]) {
+      atual = foto.dataset.color;
+      aplicarCombo();
+      return;
+    }
+    const link = event.target.closest(SELETORES);
+    if (!link) return;
+    const oferta = document.querySelector("[data-offer-card].is-active");
+    if (!oferta || oferta.dataset.offerCard !== "2") return;
+    const id = IDS[atual + "|" + tamanhoSel.value];
+    if (!id || !/^\d+$/.test(id)) {
+      event.preventDefault();
+      alert("Esta combinação de 2 pares ainda não está disponível. Escolha 1 par por enquanto.");
+      return;
+    }
+    const url = new URL("https://arplus.mycartpanda.com/checkout/" + id + ":1");
+    const cid = sessionStorage.getItem(STORAGE_KEY);
+    if (cid) url.searchParams.set("cid", cid);
+    link.href = url.toString();
+  }, true);
+})();
+</script>
+</body></html>
